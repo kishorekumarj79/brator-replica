@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* Values ported from the Brator theme (theme-style.css / base.css) and measured on the live store. */
+@theme {
+  --font-sans: "Assistant", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-arial: Arial, sans-serif;
+
+  --color-primary: #f73312;   /* --color-two */
+  --color-one: #ff3300;       /* --color-one */
+  --color-dark: #262627;      /* dark header / menu */
+  --color-darker: #1e1e1f;    /* top bar */
+  --color-soft: #f2f2f7;      /* --color-light: grey sections, search field */
+  --color-softer: #f6f7fa;    /* newsletter + footer (gray-bg) */
+  --color-line: #e5e5e5;      /* section rules */
+  --color-line2: #d9d9d9;     /* --color-light-two */
+  --color-input: #cccccc;
+  --color-body: #666666;
+  --color-muted: #999999;
+  --color-sale: #9a552b;
+  --color-lime: #7faf2b;
+  --color-accent: #ffc107;
+
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-xxl: 1400px;
+  --breakpoint-xxxl: 1600px;
+}
+
+@layer base {
+  html { height: 100%; }
+  body { @apply bg-white font-sans text-[16px] leading-[32px] text-black; overflow-x: hidden; }
+  a { display: inline-block; color: #000; }
+  p { font-size: 14px; line-height: 28px; color: #666666; overflow-wrap: break-word; }
+  img { max-width: 100%; height: auto; }
+  /* the theme leaves form controls on the browser's default font */
+  button, input, select, textarea { font-family: Arial, sans-serif; font-size: 13.3333px; line-height: normal; }
+  input::placeholder, textarea::placeholder { color: #999999; }
+  /* the theme keeps the hand cursor on every button (Tailwind's reset would give the arrow) */
+  button, [role="button"], summary, input[type="checkbox"], input[type="radio"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.7; }
+}
+
+@layer components {
+  /* Bootstrap container as used by the theme (.container-xxxl.container-xxl.container) */
+  .container-b { @apply mx-auto w-full px-3 sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px] xxl:max-w-[1320px] xxxl:max-w-[1520px]; }
+  .row-b { @apply -mx-3 flex flex-wrap; }
+  .btn-primary { @apply inline-flex items-center justify-center rounded-[4px] bg-primary px-[25px] py-[10px] text-[14px] font-bold capitalize leading-[16px] text-white transition-colors hover:bg-black; }
+  /* .button-fill-one and friends */
+  .btn-fill { @apply inline-flex h-[52px] items-center justify-center rounded-[4px] border-2 border-primary bg-primary px-5 py-[15px] font-arial text-[16px] font-bold capitalize leading-[16px] text-white transition-all duration-300 hover:border-black hover:bg-black; }
+  .btn-fill-dark { @apply inline-flex h-[52px] items-center justify-center rounded-[4px] border-2 border-black bg-black px-5 py-[15px] font-arial text-[16px] font-bold capitalize leading-[16px] text-white transition-all duration-300 hover:border-primary hover:bg-primary; }
+  .ti { display: inline-block; line-height: 0; }
+  .ti > svg { width: 1em; height: 1em; fill: currentColor; }
+  .section-title { @apply text-[26px] font-semibold leading-[36px] md:text-[30px]; }
+  .field-b { @apply h-[52px] w-full rounded-[4px] border-[0.667px] border-input bg-white px-[17px] py-3 font-arial text-[15px] leading-[27.855px] text-black outline-none; }
+}
+
+/* ---- Hover behaviour, measured on the live theme (unlayered so it wins over utilities) ----
+   Global: every link turns --color-two (#f73312) instantly (theme: a:hover { color: var(--color-two) }). */
+a:hover { color: #f73312; }
+/* links whose colour does NOT change on the original (category names, product type, titles, a-buttons, …) */
+a.hk:hover { color: revert-layer; }
+/* footer menus + product meta links: black + underline */
+.hover-ul:hover { color: #000; text-decoration: underline; }
+
+/* Red filled buttons (.button-fill-one): .3s to a black background + border; text stays white */
+.btn-anim, .btn-fill { transition: all 0.3s; }
+.btn-anim:hover, .btn-fill:hover { background-color: #000; border-color: #000; color: #fff; }
+/* Black buttons (View Cart, Buy it now): no visible hover change on the original */
+.btn-anim-dark, .btn-fill-dark { transition: all 0.3s; }
+.btn-anim-dark:hover, .btn-fill-dark:hover { color: #fff; }
+/* Section tabs (Best Seller: Deals of the week / Steering Wheels / …): .2s → white bg, red text */
+.tab-anim { transition: all 0.2s; }
+.tab-anim:hover { background-color: #fff; color: #f73312; }
+/* Pagination: .5s → red text + red border */
+.page-anim { transition: all 0.5s; }
+.page-anim:hover { color: #f73312; border-color: #f73312; }
+/* Splide arrows: opacity .7 → .9 */
+.arrow-anim { opacity: 0.7; }
+.arrow-anim:hover { opacity: 0.9; }
+/* add-to-cart loading: product page button (.button.loading[aria-disabled]) fades to 0.5 with a not-allowed cursor;
+   card buttons keep their look and only show the spinning arrow */
+.btn-loading { opacity: 0.5; cursor: not-allowed; }
+@keyframes spin360 { to { transform: rotate(360deg); } }
+.spin { animation: spin360 1s linear infinite; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Product description tab (.brator-product-single-tab-item) */
+.rte-desc p { font-size: 15px; line-height: 28px; color: #666; margin: 0 0 15px; }
+.rte-desc h6 { font-size: 20px; font-weight: 600; line-height: 24px; text-transform: capitalize; margin: 35px 0; color: #000; }
+.rte-desc ul { padding-left: 22px; margin: 0; list-style: disc; }
+.rte-desc li { font-size: 15px; line-height: 27px; color: #666; padding-left: 10px; margin: 0 0 10px; }
+
+/* Article body (.brator-blog-single-post-content) */
+.post-body h3 { position: relative; font-size: 24px; font-weight: 500; line-height: 34px; color: #000; margin: 0 0 50px; }
+.post-body h3 span { color: #ff3300; margin: 0 5px; line-height: 32px; }
+.post-body h3.bold-600 { font-size: 30px; font-weight: 600; }
+.post-body p { font-size: 16px; line-height: 28px; color: #666; margin: 0 0 40px; }
+.post-body p a { display: inline-block; color: #00ccff; margin: 0 5px; text-decoration: underline; line-height: 32px; }
+.post-body strong { color: #000; font-weight: 700; line-height: 32px; }
+.post-body ul { margin: 0 0 40px 35px; list-style: disc; }
+.post-body ul li { font-size: 16px; line-height: 28.8px; color: #666; margin-bottom: 10px; padding-left: 22px; }
+.post-body .brator-blog-single-post-img-2 { display: flex; gap: 15px; margin: 50px 0; align-items: center; }
+.post-body .brator-blog-single-post-img { flex: 1; text-align: center; }
+.post-body .brator-blog-single-post-img img { display: block; width: 100%; margin-bottom: 20px; border-radius: 10px; }
+.post-body .brator-blog-single-post-img a { display: inline-block; font-size: 13px; color: #999; font-style: italic; line-height: 32px; }
+.post-body .brator-blog-single-post-img a span { color: #000; margin-left: 5px; }
+.post-body .brator-blog-single-post-qu { position: relative; background: #f5f5fa; border: 0.667px solid #d6d6d6; border-radius: 5px; padding: 65px; margin: 0 0 70px; }
+.post-body .brator-blog-single-post-qu::after { content: "\201D"; position: absolute; right: 65px; top: 45px; font: 700 90px/1 Georgia, serif; color: #999; }
+.post-body .brator-blog-single-post-qu .head-q { font-size: 16px; color: #999; line-height: 32px; margin: 0 0 40px; }
+.post-body .brator-blog-single-post-qu p { font-size: 26px; font-weight: 300; line-height: 35px; color: #000; margin: 0; }
+@media (max-width: 767.98px) {
+  .post-body .brator-blog-single-post-img-2 { flex-direction: column; }
+  .post-body .brator-blog-single-post-qu { padding: 30px; }
+}
+
+/* Rich text from the store (article bodies, product descriptions) */
+.rte p { margin: 0 0 15px; }
+.rte h3 { font-size: 24px; font-weight: 600; line-height: 36px; margin: 0 0 20px; color: #000; }
+.rte ul { list-style: disc; padding-left: 20px; margin: 0 0 15px; }
+.rte li { font-size: 14px; line-height: 28px; color: #666; }
+.rte a { color: #000; text-decoration: underline; }
+.rte strong { color: #000; }

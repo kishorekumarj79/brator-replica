@@ -1,0 +1,294 @@
+{
+  "categories": [
+    {
+      "name": "Auto Parts",
+      "image": "files/categories-07.png"
+    },
+    {
+      "name": "Body",
+      "image": "files/categories-16_2c3ac451-7109-488a-8b69-453fa578ce1c.png"
+    },
+    {
+      "name": "Car Covers",
+      "image": "files/categories-10.png"
+    },
+    {
+      "name": "Brakes & Rotors",
+      "image": "files/categories-08.png"
+    },
+    {
+      "name": "Tires",
+      "image": "files/categories-09.png"
+    },
+    {
+      "name": "Oil",
+      "image": "files/categories-13.png"
+    },
+    {
+      "name": "Steering Wheels",
+      "image": "files/categories-11.png"
+    },
+    {
+      "name": "Tires Base",
+      "image": "files/categories-14.png"
+    },
+    {
+      "name": "Camera",
+      "image": "files/categories-15.png"
+    },
+    {
+      "name": "Chrome Trim",
+      "image": "files/categories-18.png"
+    },
+    {
+      "name": "Exhaust",
+      "image": "files/categories-17.png"
+    },
+    {
+      "name": "Headlights",
+      "image": "files/categories-12.png"
+    }
+  ],
+  "makes": [
+    "Accura",
+    "Chevy",
+    "Ford",
+    "Dodge",
+    "Ram",
+    "Toyota",
+    "Honda",
+    "Nissan",
+    "Jeep",
+    "Porsche",
+    "BMW",
+    "Audi",
+    "Kia",
+    "Mazda",
+    "Subaru"
+  ],
+  "brands": [
+    {
+      "name": "Castrol",
+      "image": "files/brand-17.png"
+    },
+    {
+      "name": "OTOFUN",
+      "image": "files/brand-18.png"
+    },
+    {
+      "name": "CarSpeed",
+      "image": "files/brand-08.png"
+    },
+    {
+      "name": "HKS",
+      "image": "files/brand-10.png"
+    },
+    {
+      "name": "otyres",
+      "image": "files/brand-11.png"
+    },
+    {
+      "name": "Tyres Wings",
+      "image": "files/brand-12.png"
+    },
+    {
+      "name": "AutoMK",
+      "image": "files/brand-15.png"
+    },
+    {
+      "name": "KUMHO",
+      "image": "files/brand-16.png"
+    },
+    {
+      "name": "OREIL",
+      "image": "files/brand-14.png"
+    },
+    {
+      "name": "okgo",
+      "image": "files/brand-13.png"
+    },
+    {
+      "name": "Sparegold",
+      "image": "files/brand-07.png"
+    },
+    {
+      "name": "GodPow",
+      "image": "files/brand-09.png"
+    }
+  ],
+  "articles": [
+    {
+      "title": "Can you handle one in your ride?",
+      "excerpt": "It looks like this BMW 7-Series was the unfortunate victim of a rollover crash, with severe body damage all along the driver's side, and especially on the roof line, rear quarter panel, and front end. After removing the interior, body work master Arthur Tussik gets down to the long, tedious business of pulling, pushing, tugging, chopping, hammering, welding",
+      "author": "Md Riffat",
+      "date": "December 14, 2021",
+      "image": "articles/blog-01-big.jpg"
+    },
+    {
+      "title": "The Department of the Air Force attempted",
+      "excerpt": "lot of great things have happened for car owners in recent times, but perhaps...",
+      "author": "Md Rifat",
+      "date": "December 20, 2021",
+      "image": "articles/blog-post-07_4ebea11c-6105-41b4-9c4d-345520aef181.jpg"
+    },
+    {
+      "title": "Best Car Wraps (Review & Buying Guide) in 2021",
+      "excerpt": "Alot of great things have happened for car owners in recent times, but perhap...",
+      "author": "Md Rifat",
+      "date": "December 20, 2021",
+      "image": "articles/blog-post-07.jpg"
+    },
+    {
+      "title": "The Most Reliable RV Batteries You’ll Want",
+      "excerpt": "you own an RV, chances are high that you love combining camping/glamping and ...",
+      "author": "Md Rifat",
+      "date": "December 14, 2021",
+      "image": "articles/blog-5.jpg"
+    }
+  ],
+  "filters": {
+    "Year": [
+      [
+        "2013",
+        1
+      ],
+      [
+        "2014",
+        1
+      ],
+      [
+        "2015",
+        15
+      ],
+      [
+        "2017",
+        1
+      ],
+      [
+        "2019",
+        1
+      ],
+      [
+        "2020",
+        1
+      ],
+      [
+        "2025",
+        1
+      ]
+    ],
+    "Make": [
+      [
+        "ACURA",
+        15
+      ],
+      [
+        "ALFA ROMEO",
+        2
+      ],
+      [
+        "CADILLAC",
+        1
+      ],
+      [
+        "CHEVY",
+        1
+      ],
+      [
+        "FERRAR",
+        2
+      ]
+    ],
+    "Model": [
+      [
+        "4C",
+        1
+      ],
+      [
+        "ATS",
+        1
+      ],
+      [
+        "ILX",
+        18
+      ],
+      [
+        "XPO",
+        1
+      ]
+    ],
+    "Country": [
+      [
+        "AFRICA",
+        2
+      ],
+      [
+        "CANADA",
+        11
+      ],
+      [
+        "ITALY",
+        2
+      ],
+      [
+        "USA",
+        6
+      ]
+    ],
+    "Height": [
+      [
+        "2.0 IN",
+        2
+      ],
+      [
+        "5.5 IN",
+        7
+      ],
+      [
+        "6.5 IN",
+        10
+      ],
+      [
+        "8.0 IN",
+        2
+      ]
+    ],
+    "Width": [
+      [
+        "2.5 IN",
+        9
+      ],
+      [
+        "3.0 IN",
+        2
+      ],
+      [
+        "4.5 IN",
+        7
+      ],
+      [
+        "6.5 IN",
+        3
+      ]
+    ]
+  },
+  "assets": {
+    "logoWhite": "files/logo-white.png",
+    "logo": "files/logo.png",
+    "hero": [
+      "files/banner-1.jpg",
+      "files/banner-1_ff680e86-efac-41a1-87f0-df7dbc87639f.jpg"
+    ],
+    "hot": {
+      "bigSale": "files/hot-4.png",
+      "superSaver": "files/hot-3.png",
+      "helix": "files/hot-1.png",
+      "dunlon": "files/hot-2.png"
+    },
+    "collectionBanner": "files/slide-04_27e6e2a2-94c8-490b-9dd6-d3308b5a9a7a.jpg",
+    "payment": "files/payment_fa6171c0-909d-4c3e-976e-5a99fe889c6f.png",
+    "appScreen": "files/app-screen-01.png",
+    "appStore": "files/apple.png",
+    "playStore": "files/google.png"
+  }
+}

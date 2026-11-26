@@ -1,0 +1,6 @@
+node_modules
+dist
+.capture
+public/__extract.js
+public/__capture-run.js
+.vercel
