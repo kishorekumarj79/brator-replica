@@ -4,3 +4,6 @@ dist
 public/__extract.js
 public/__capture-run.js
 .vercel
+
+.vercel
+.env*
