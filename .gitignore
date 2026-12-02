@@ -7,3 +7,4 @@ public/__capture-run.js
 
 .vercel
 .env*
+!.env.example
