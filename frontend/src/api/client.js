@@ -1,12 +1,16 @@
 import axios from 'axios'
+import { USE_MOCK, mockAdapter } from './mock'
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api'
+// Frontend-only mode (default): every request is answered in the browser by ./mock.js
+const adapter = USE_MOCK ? { adapter: mockAdapter } : {}
 
 export const CUSTOMER_TOKEN_KEY = 'brator_customer_token'
 export const ADMIN_TOKEN_KEY = 'brator_admin_token'
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
+  ...adapter,
   timeout: 15000,
 })
 
@@ -24,6 +28,7 @@ api.interceptors.request.use((config) => {
 
 export const adminApi = axios.create({
   baseURL: API_BASE_URL,
+  ...adapter,
   timeout: 20000,
 })
 

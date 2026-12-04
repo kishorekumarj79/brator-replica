@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAdminAuth } from '../../context/AdminAuthContext'
 import site from '../../data/site.json'
+import { USE_MOCK, DEMO_ADMIN } from '../../api/mock'
 import { cdn } from '../../lib'
 
 export default function AdminLogin() {
@@ -62,6 +63,11 @@ export default function AdminLogin() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5 p-8">
+            {USE_MOCK && (
+              <p className="rounded-md bg-[#f6f7fa] px-4 py-3 text-[13px] leading-5 text-[#262627]">
+                Demo login: <b>{DEMO_ADMIN.email}</b> / <b>{DEMO_ADMIN.password}</b>
+              </p>
+            )}
             {error && (
               <div role="alert" className="rounded-[5px] border border-[#f73312]/40 bg-[#fff5f3] px-4 py-3 text-[13px] font-semibold text-[#f73312]">
                 {error}
@@ -79,7 +85,7 @@ export default function AdminLogin() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@bratorparts.com"
+                placeholder={DEMO_ADMIN.email}
                 className="h-[48px] w-full rounded-[5px] border border-[#cccccc] bg-white px-4 text-[14px] text-black outline-none transition-colors focus:border-black"
               />
             </div>

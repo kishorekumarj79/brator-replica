@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { DB_KEY } from '../api/mock'
 
 // Replica of Shopify's storefront password page (values from its inline stylesheet; 1rem = 10px there).
 // The Shopify logo that sits above the title on the original is intentionally left out (no Shopify branding);
@@ -11,7 +12,11 @@ export const isUnlocked = () => { try { return !PASSWORD || localStorage.getItem
 // Logout: wipe everything this site keeps in the browser (unlock flag, tokens, cart, wishlist, recently viewed)
 // and reload on the password screen, so no in-memory state survives and the store is locked again.
 export function lockStore() {
-  try { localStorage.clear(); sessionStorage.clear() } catch { /* storage unavailable */ }
+  try {
+    const demoDb = localStorage.getItem(DB_KEY) // keep the frontend-only demo data (admin changes, accounts, orders)
+    localStorage.clear(); sessionStorage.clear()
+    if (demoDb) localStorage.setItem(DB_KEY, demoDb)
+  } catch { /* storage unavailable */ }
   window.location.replace('/password')
 }
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { api } from '../api/client'
+import { USE_MOCK, DEMO_CUSTOMER } from '../api/mock'
 import { cdn, money } from '../lib'
 
 const input = 'block h-[63px] w-full rounded-[4px] border-[0.667px] border-input bg-white p-6 text-[15px] text-black outline-none placeholder:text-muted focus:border-primary'
@@ -54,6 +55,11 @@ export function Login() {
 
   return (
     <Shell title="Login">
+      {USE_MOCK && (
+        <p className="mb-8 rounded-[4px] bg-soft px-4 py-3 text-[14px] leading-[22px] text-black">
+          Demo login: <b>{DEMO_CUSTOMER.email}</b> / <b>{DEMO_CUSTOMER.password}</b>
+        </p>
+      )}
       <form onSubmit={submit}>
         <Field label="Email" type="email" name="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <Field label="Password" type="password" name="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
