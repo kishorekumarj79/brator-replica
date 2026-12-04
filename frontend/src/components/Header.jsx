@@ -142,7 +142,8 @@ export default function Header() {
             </div>
             <div className="flex w-1/2 items-center justify-end px-3">
               <a href="#_" className="hk relative mr-[17px] border-r-[0.667px] border-input pr-[17px] text-[13px] leading-[20px] text-white">Sell on Brator</a>
-              <a href="#_" className="hk relative text-[13px] leading-[20px] text-white">Get Offer</a>
+              <a href="#_" className="hk relative mr-[17px] border-r-[0.667px] border-input pr-[17px] text-[13px] leading-[20px] text-white">Get Offer</a>
+              <Link to="/admin/login" className="hk relative text-[13px] leading-[20px] text-white">Admin Login</Link>
             </div>
           </div>
         </div>
@@ -169,7 +170,7 @@ export default function Header() {
                   <IconLink icon="cart" label="Cart" count={count} onClick={() => setMiniOpen(!miniOpen)} />
                   <MiniCart />
                 </div>
-                <Link to={isAuthenticated ? '/account' : '/admin/login'} className="ml-[35px] flex h-[36px] items-center font-semibold">
+                <Link to={isAuthenticated ? '/account' : '/account/login'} className="ml-[35px] flex h-[36px] items-center font-semibold">
                   <span className="relative block w-[30px] text-white"><Icon name="user" className="text-[26px]" /></span>
                   <b className="relative -top-1 ml-[10px] hidden text-[14px] font-normal leading-[32px] text-white xl:inline">
                     {isAuthenticated ? (customer?.firstName || 'My Account') : 'Sign In'}

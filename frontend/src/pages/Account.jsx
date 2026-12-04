@@ -65,6 +65,9 @@ export function Login() {
           Create account
         </Link>
       </div>
+      <div className="mt-2">
+        <Link to="/admin/login" className="text-[16px] leading-[32px] text-muted underline">Store admin? Log in here</Link>
+      </div>
     </Shell>
   )
 }
@@ -106,7 +109,7 @@ export function Register() {
         <button type="submit" disabled={busy} className={btn}>{busy ? 'Creating...' : 'Create'}</button>
       </form>
       <div className="mt-2">
-        <Link to="/admin/login" className="text-[18px] underline">Already have an account? Sign in</Link>
+        <Link to={`/account/login${redirect !== '/account' ? `?redirect=${encodeURIComponent(redirect)}` : ''}`} className="text-[18px] underline">Already have an account? Sign in</Link>
       </div>
     </Shell>
   )
