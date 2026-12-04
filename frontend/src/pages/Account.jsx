@@ -106,7 +106,7 @@ export function Register() {
         <button type="submit" disabled={busy} className={btn}>{busy ? 'Creating...' : 'Create'}</button>
       </form>
       <div className="mt-2">
-        <Link to="/account/login" className="text-[18px] underline">Already have an account? Sign in</Link>
+        <Link to="/admin/login" className="text-[18px] underline">Already have an account? Sign in</Link>
       </div>
     </Shell>
   )

@@ -66,7 +66,7 @@ export default function Password() {
             </form>
           </div>
           <div className="relative mb-8">
-            <div><span> Are you the store owner? <a href="/account/login" className="inline text-[#479ccf]"> Log in here </a> </span></div>
+            <div><span> Are you the store owner? <a href="/admin/login" className="inline text-[#479ccf]"> Log in here </a> </span></div>
           </div>
         </div>
       </div>

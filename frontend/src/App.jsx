@@ -67,7 +67,7 @@ function CustomerProtected({ children }) {
     return <div className="py-24 text-center text-[15px] text-muted">Loading account...</div>
   }
   if (!isAuthenticated) {
-    return <Navigate to="/account/login?redirect=/account" replace />
+    return <Navigate to="/admin/login?redirect=/account" replace />
   }
   return children
 }
@@ -119,7 +119,7 @@ export default function App() {
       <Route path="/blogs/news" element={<Shell><Blog /></Shell>} />
       <Route path="/blogs/news/tagged/:tag" element={<Shell><Blog /></Shell>} />
       <Route path="/blogs/news/:handle" element={<Shell><Article /></Shell>} />
-      <Route path="/account/login" element={<Shell><Login /></Shell>} />
+      <Route path="/admin/login" element={<Shell><Login /></Shell>} />
       <Route path="/account/register" element={<Shell><Register /></Shell>} />
       <Route path="/account" element={<Shell><CustomerProtected><AccountDashboard /></CustomerProtected></Shell>} />
       <Route path="*" element={<Shell footer={false}><NotFound /></Shell>} />

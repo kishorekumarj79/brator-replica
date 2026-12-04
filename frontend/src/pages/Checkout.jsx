@@ -138,7 +138,7 @@ export default function Checkout() {
               Please sign in or create a customer account so your cart, shipping details, and order history are securely saved.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link to="/account/login?redirect=/checkout" className="btn-fill hk">Sign In</Link>
+              <Link to="/admin/login?redirect=/checkout" className="btn-fill hk">Sign In</Link>
               <Link to="/account/register?redirect=/checkout" className="btn-fill-dark hk">Create Account</Link>
             </div>
           </div>
