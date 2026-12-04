@@ -8,6 +8,13 @@ const PASSWORD = import.meta.env.VITE_STORE_PASSWORD ?? '1'
 export const UNLOCK_KEY = 'brator-unlocked'
 export const isUnlocked = () => { try { return !PASSWORD || localStorage.getItem(UNLOCK_KEY) === '1' } catch { return true } }
 
+// Logout: wipe everything this site keeps in the browser (unlock flag, tokens, cart, wishlist, recently viewed)
+// and reload on the password screen, so no in-memory state survives and the store is locked again.
+export function lockStore() {
+  try { localStorage.clear(); sessionStorage.clear() } catch { /* storage unavailable */ }
+  window.location.replace('/password')
+}
+
 const FONT = 'ShopifySans, -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", Roboto, "Helvetica Neue", sans-serif'
 
 export default function Password() {

@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAdminAuth } from '../../context/AdminAuthContext'
+import { lockStore } from '../../pages/Password'
 import site from '../../data/site.json'
 import { cdn } from '../../lib'
 
@@ -15,11 +16,10 @@ const NAV_ITEMS = [
 export default function AdminLayout() {
   const { admin, logout } = useAdminAuth()
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const nav = useNavigate()
 
   const handleLogout = () => {
     logout()
-    nav('/admin/login', { replace: true })
+    lockStore()
   }
 
   const sidebarContent = (

@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { api, CUSTOMER_TOKEN_KEY } from '../api/client'
+import { lockStore } from '../pages/Password'
 
 const AuthContext = createContext(null)
 
@@ -75,6 +76,7 @@ export function AuthProvider({ children }) {
 
   const logout = () => {
     clearSession()
+    lockStore()
   }
 
   return (
